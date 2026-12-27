@@ -5,8 +5,9 @@
  * `views`. Known paths are prerendered at build time. Unknown paths serve the
  * hub with a friendly 404.
  *
- * Do not put a phone number or personal email in this file or anywhere else
- * on the site. Do not list talks that were submitted but not accepted.
+ * Public contact is hello@pwok.me. Do not put a phone number or personal
+ * Gmail address on the site. Do not list talks that were submitted but not
+ * accepted, or any upcoming talk that is not confirmed.
  */
 
 export const blockIds = [
@@ -22,18 +23,14 @@ export const blockIds = [
 
 export type BlockId = (typeof blockIds)[number];
 
-export type TalkStatus = "published" | "upcoming";
-
 export type Talk = {
   id: string;
   title: string;
-  titleIsPlaceholder?: boolean;
   event: string;
   dateLabel: string;
   duration?: string;
   location?: string;
   speakers?: string[];
-  status: TalkStatus;
   summary: string;
   abstract?: string;
   notes?: string[];
@@ -94,6 +91,7 @@ export const person = {
   siteUrl: "https://pwok.me",
   linkedin: "https://uk.linkedin.com/in/patrick-walker",
   github: "https://github.com/PatrickWalker",
+  email: "hello@pwok.me",
 } as const;
 
 export const about = {
@@ -113,11 +111,6 @@ export const about = {
       period: "2022",
       org: "Insider",
       role: "Engineering manager",
-    },
-    {
-      period: "2022",
-      org: "iManage",
-      role: "Senior engineering manager",
     },
     {
       period: "2020 – 2022",
@@ -161,7 +154,6 @@ export const talks: Talk[] = [
     duration: "20 min",
     location: "San Francisco",
     speakers: ["Patrick Walker", "Cristian Cortez"],
-    status: "published",
     summary:
       "How we rebuilt a security-focused production data processing platform on the Cloudflare Developer Platform, with Cristian Cortez.",
     abstract:
@@ -181,20 +173,6 @@ export const talks: Talk[] = [
     poster: "/talks/cloudflare-connect-2026.jpg",
     posterAlt:
       "Title card for Modern customer security engineering, with Patrick Walker and Cristian Cortez listed as speakers",
-  },
-  {
-    id: "beltech-2027",
-    title: "Skills engineers need when agents write the code",
-    titleIsPlaceholder: true,
-    event: "BelTech 2027",
-    dateLabel: "Date to be confirmed",
-    duration: "20 min",
-    location: "Belfast",
-    speakers: ["Patrick Walker"],
-    status: "upcoming",
-    summary:
-      "A 20-minute talk on code ownership when agents write more of the code, with a live quiz-me demo. Final title and date are still to be confirmed. The programme is expected in January or February 2027.",
-    pagePath: "/beltech27",
   },
 ];
 
@@ -244,9 +222,14 @@ export const projects: Project[] = [
 
 export const links: LinkItem[] = [
   {
+    label: "Email",
+    href: `mailto:${person.email}`,
+    detail: person.email,
+  },
+  {
     label: "LinkedIn",
     href: person.linkedin,
-    detail: "The best place to connect",
+    detail: "Also a good place to connect",
   },
   {
     label: "GitHub",
@@ -275,30 +258,19 @@ export const views: View[] = [
     headline: "Patrick Walker",
     intro:
       "Engineering leader in agentic AI and customer security at eBay. I speak, I build, and I coach grassroots football near Belfast.",
-    blocks: ["hero", "about", "talks", "projects", "links"],
+    blocks: ["hero", "about", "talks", "projects", "connect", "links"],
     ogImage: "/og/hub.jpg",
   },
   {
     path: "/beltech27",
-    title: "BelTech 2027",
+    title: "Hello from Belfast",
     description:
-      "Patrick Walker's upcoming BelTech 2027 talk on the skills engineers need when agents write the code, with a live quiz-me demo.",
-    kicker: "BelTech 2027 · Belfast",
-    headline: "Thanks for coming over",
+      "A short welcome for people who met Patrick Walker through BelTech or the Belfast tech scene.",
+    kicker: "Belfast",
+    headline: "Thanks for saying hello",
     intro:
-      "I am speaking at BelTech on the skills engineers still need when agents write more of the code. The date and final title are still to be confirmed.",
-    blocks: ["hero", "talk", "resources", "connect", "about", "links"],
-    talkId: "beltech-2027",
-    placeholders: [
-      {
-        label: "Slides",
-        detail: "Coming after the talk.",
-      },
-      {
-        label: "Recording",
-        detail: "Coming after the talk.",
-      },
-    ],
+      "If we met through BelTech or the wider Belfast tech scene, this is a short way to find me, the work I do, and how to get in touch.",
+    blocks: ["hero", "about", "talks", "connect", "links"],
     ogImage: "/og/beltech27.jpg",
   },
   {
@@ -318,10 +290,10 @@ export const views: View[] = [
     path: "/talks",
     title: "Talks",
     description:
-      "Talks by Patrick Walker, including Modern customer security engineering at Cloudflare Connect 2026 and an upcoming BelTech 2027 session.",
+      "Talks by Patrick Walker, including Modern customer security engineering at Cloudflare Connect 2026.",
     kicker: "Speaking",
     headline: "Talks",
-    intro: "A short list of talks I have given, and one that is still coming up.",
+    intro: "The talk I have given most recently.",
     blocks: ["hero", "talks", "connect", "links"],
     ogImage: "/og/talks.jpg",
   },

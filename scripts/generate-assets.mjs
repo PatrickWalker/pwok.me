@@ -14,9 +14,9 @@ const cards = [
   },
   {
     file: "beltech27.jpg",
-    kicker: "BelTech 2027",
-    title: "Thanks for coming over",
-    line: "Talk details to be confirmed",
+    kicker: "Belfast",
+    title: "Thanks for saying hello",
+    line: "For people I met through BelTech",
   },
   {
     file: "pillars.jpg",
@@ -28,7 +28,7 @@ const cards = [
     file: "talks.jpg",
     kicker: "Speaking",
     title: "Talks",
-    line: "Cloudflare Connect 2026 and BelTech 2027",
+    line: "Cloudflare Connect 2026",
   },
   {
     file: "cloudflare-connect-2026.jpg",

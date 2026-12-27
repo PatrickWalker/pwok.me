@@ -5,10 +5,12 @@ import { person } from "../../content/site";
 <section class="section" id="connect">
   <h2>Connect</h2>
   <p>
-    If you want to talk about the work, a club, or a session you are planning, LinkedIn is the easiest place to find me.
+    Get in touch:
+    {" "}
+    <a href={`mailto:${person.email}`}>{person.email}</a>
   </p>
   <div class="actions">
-    <a class="button" href={person.linkedin}>Connect on LinkedIn</a>
-    <a class="button secondary" href={person.github}>GitHub</a>
+    <a class="button" href={`mailto:${person.email}`}>Email {person.email}</a>
+    <a class="button secondary" href={person.linkedin}>Connect on LinkedIn</a>
   </div>
 </section>

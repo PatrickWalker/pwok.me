@@ -55,6 +55,7 @@ const currentPath = view.path;
         addressRegion: "Northern Ireland",
         addressCountry: "GB",
       },
+      email: person.email,
       sameAs: [person.linkedin, person.github],
     })} />
   </head>
@@ -82,6 +83,11 @@ const currentPath = view.path;
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <p>{person.location}</p>
+        <p>
+          Get in touch:
+          {" "}
+          <a href={`mailto:${person.email}`}>{person.email}</a>
+        </p>
         <p>
           <a href={person.linkedin}>LinkedIn</a>
           {" · "}

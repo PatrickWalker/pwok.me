@@ -8,10 +8,8 @@ import { talks } from "../../content/site";
     {
       talks.map((talk) => (
         <article class="card">
-          <p class="badge">{talk.status === "upcoming" ? "Upcoming" : "Published"}</p>
           <h3>
             {talk.pagePath ? <a href={talk.pagePath}>{talk.title}</a> : talk.title}
-            {talk.titleIsPlaceholder ? " (working title)" : ""}
           </h3>
           <p class="meta">
             {talk.event}

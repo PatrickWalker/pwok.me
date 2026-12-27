@@ -13,15 +13,9 @@ const talk = view.talkId ? getTalk(view.talkId) : undefined;
   talk && (
     <section class="section wide" id="talk">
       <article class="card">
-        <p class="badge">{talk.status === "upcoming" ? "Upcoming" : "Published"}</p>
-        <h2>
-          {talk.status === "upcoming" ? "The talk" : "The session"}
-        </h2>
+        <h2>The session</h2>
         <p>
-          <strong>
-            {talk.title}
-            {talk.titleIsPlaceholder ? " (working title)" : ""}
-          </strong>
+          <strong>{talk.title}</strong>
         </p>
         <p class="meta">
           {talk.event}
@@ -69,11 +63,6 @@ const talk = view.talkId ? getTalk(view.talkId) : undefined;
           {talk.sessionUrl && (
             <a class="button secondary" href={talk.sessionUrl}>
               Session and transcript
-            </a>
-          )}
-          {talk.status === "upcoming" && (
-            <a class="button" href="https://github.com/PatrickWalker/quiz-me">
-              Try quiz-me
             </a>
           )}
         </div>

@@ -7,7 +7,7 @@ Patrick Walker's personal bio and talks site. One content file drives several in
 | Path | Who it is for |
 | --- | --- |
 | `/` | General hub |
-| `/beltech27` | People arriving from the BelTech 2027 talk |
+| `/beltech27` | People who met Patrick through BelTech or the Belfast tech scene |
 | `/pillars` | Club committees and coaches |
 | `/talks` | Talk list |
 | `/talks/cloudflare-connect-2026` | Cloudflare Connect 2026 recording |
@@ -114,12 +114,12 @@ If the view features a new talk, add it to the `talks` array as well. Then run `
 
 ## Content notes
 
-- Phone number and personal email are intentionally absent.
-- Only accepted or published talks are listed. Submitted talks stay off the site until they are accepted.
-- BelTech 2027 date and final title are placeholders until the programme is announced.
+- Public contact is `hello@pwok.me`. Phone number and personal Gmail are intentionally absent.
+- Only delivered talks are listed. Submitted or unconfirmed talks stay off the site.
+- `/beltech27` is a welcome page for people who met Patrick through BelTech or the Belfast tech scene. It does not claim a speaking slot.
 - Find Your Fund has no public URL yet.
 - clubpillars.com is named in the brief, but at build time it was not serving the product, so the site describes ClubPillars without sending people to a dead page.
 
 ## Privacy
 
-The site has no analytics, cookies, or contact form. LinkedIn and GitHub are the public ways to get in touch.
+The site has no analytics, cookies, or contact form. Email `hello@pwok.me`, or use LinkedIn and GitHub.
