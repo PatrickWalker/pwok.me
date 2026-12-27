@@ -9,7 +9,7 @@ Patrick Walker's personal bio and talks site. One content file drives several in
 | `/` | General hub |
 | `/beltech27` | People who met Patrick through BelTech or the Belfast tech scene |
 | `/pillars` | Club committees and coaches |
-| `/talks` | Talk list |
+| `/talks` | Speaking list |
 | `/talks/cloudflare-connect-2026` | Cloudflare Connect 2026 recording |
 
 Unknown paths serve the hub with a friendly 404.
@@ -87,7 +87,7 @@ Edit `src/content/site.ts` and append an entry to `views`. No new page file is r
   kicker: "DX London 2027",
   headline: "Thanks for coming over",
   intro: "A sentence or two for people arriving from the talk.",
-  blocks: ["hero", "talk", "resources", "connect", "about", "links"],
+  blocks: ["hero", "talk", "resources", "connect", "about"],
   talkId: "dxlondon-2027",
   placeholders: [
     { label: "Slides", detail: "Coming after the talk." },
@@ -103,7 +103,7 @@ Available blocks, in any order:
 - `about`
 - `talks`
 - `projects`
-- `links`
+- `links` (legacy; the hub now uses `connect` for email, LinkedIn and GitHub)
 - `talk` (needs `talkId`)
 - `resources` (uses `placeholders`)
 - `connect`
@@ -112,9 +112,20 @@ If the view features a new talk, add it to the `talks` array as well. Then run `
 
 `projectIds` can limit the projects block to a subset, as `/pillars` does.
 
+## Swap the photo
+
+The home hero uses Patrick's headshot from `src/assets/patrick-walker.jpg`.
+
+1. Replace that file with the new portrait, keeping the same filename.
+2. A 4:5 crop is the best fit. The image is shown with `object-fit: cover`.
+3. Run `npm run build`, or refresh `npm run dev`. Astro then serves AVIF and WebP, with a JPEG fallback.
+
+The slot is marked in the HTML as `data-photo-slot="src/assets/patrick-walker.jpg"`. If you also want the share image updated, run `node scripts/generate-assets.mjs` after swapping the photo.
+
 ## Content notes
 
 - Public contact is `hello@pwok.me`. Phone number and personal Gmail are intentionally absent.
+- Location wording is "near Belfast".
 - Only delivered talks are listed. Submitted or unconfirmed talks stay off the site.
 - `/beltech27` is a welcome page for people who met Patrick through BelTech or the Belfast tech scene. It does not claim a speaking slot.
 - Find Your Fund has no public URL yet.

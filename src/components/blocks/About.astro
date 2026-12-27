@@ -4,19 +4,22 @@ import { about } from "../../content/site";
 
 <section class="section" id="about">
   <h2>About</h2>
-  <p>{about.lead}</p>
-  {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-  <h3>A short career note</h3>
-  <ol class="career">
-    {
-      about.career.map((item) => (
-        <li>
-          <span class="period">{item.period}</span>
-          <span>
-            <strong>{item.org}.</strong> {item.role}
-          </span>
-        </li>
-      ))
-    }
-  </ol>
+  <div class="section-copy">
+    {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+  <details class="career-details">
+    <summary>A short career note</summary>
+    <ol class="career">
+      {
+        about.career.map((item) => (
+          <li>
+            <span class="period">{item.period}</span>
+            <span>
+              <strong>{item.org}.</strong> {item.role}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </details>
 </section>

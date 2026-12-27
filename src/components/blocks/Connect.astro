@@ -4,13 +4,19 @@ import { person } from "../../content/site";
 
 <section class="section" id="connect">
   <h2>Connect</h2>
-  <p>
-    Get in touch:
-    {" "}
-    <a href={`mailto:${person.email}`}>{person.email}</a>
-  </p>
-  <div class="actions">
-    <a class="button" href={`mailto:${person.email}`}>Email {person.email}</a>
-    <a class="button secondary" href={person.linkedin}>Connect on LinkedIn</a>
+  <p class="section-copy">Email is the best way to reach me.</p>
+  <div class="connect-grid">
+    <a class="card connect-card" href={`mailto:${person.email}`}>
+      <span class="meta">Email</span>
+      <strong>{person.email}</strong>
+    </a>
+    <a class="card connect-card" href={person.linkedin}>
+      <span class="meta">LinkedIn</span>
+      <strong>Connect with me</strong>
+    </a>
+    <a class="card connect-card" href={person.github}>
+      <span class="meta">GitHub</span>
+      <strong>PatrickWalker</strong>
+    </a>
   </div>
 </section>

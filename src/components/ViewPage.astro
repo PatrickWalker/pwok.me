@@ -24,7 +24,7 @@ const { view } = Astro.props;
       case "about":
         return <About />;
       case "talks":
-        return <Talks />;
+        return <Talks view={view} />;
       case "projects":
         return <Projects view={view} />;
       case "links":
