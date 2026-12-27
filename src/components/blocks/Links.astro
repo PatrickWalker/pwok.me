@@ -1,0 +1,17 @@
+---
+import { links } from "../../content/site";
+---
+
+<section class="section" id="links">
+  <h2>Links</h2>
+  <ul class="link-list">
+    {
+      links.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+          {link.detail && <span class="muted"> — {link.detail}</span>}
+        </li>
+      ))
+    }
+  </ul>
+</section>

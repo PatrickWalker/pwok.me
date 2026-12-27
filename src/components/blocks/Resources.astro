@@ -1,0 +1,26 @@
+---
+import type { View } from "../../content/site";
+
+interface Props {
+  view: View;
+}
+
+const { view } = Astro.props;
+const placeholders = view.placeholders ?? [];
+---
+
+{
+  placeholders.length > 0 && (
+    <section class="section" id="resources">
+      <h2>After the talk</h2>
+      <div class="stack">
+        {placeholders.map((item) => (
+          <article class="card">
+            <h3>{item.label}</h3>
+            <p class="muted">{item.detail}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}

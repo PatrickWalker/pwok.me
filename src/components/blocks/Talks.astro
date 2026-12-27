@@ -1,0 +1,27 @@
+---
+import { talks } from "../../content/site";
+---
+
+<section class="section" id="talks">
+  <h2>Talks</h2>
+  <div class="stack">
+    {
+      talks.map((talk) => (
+        <article class="card">
+          <p class="badge">{talk.status === "upcoming" ? "Upcoming" : "Published"}</p>
+          <h3>
+            {talk.pagePath ? <a href={talk.pagePath}>{talk.title}</a> : talk.title}
+            {talk.titleIsPlaceholder ? " (working title)" : ""}
+          </h3>
+          <p class="meta">
+            {talk.event}
+            {talk.dateLabel ? ` · ${talk.dateLabel}` : ""}
+            {talk.duration ? ` · ${talk.duration}` : ""}
+            {talk.location ? ` · ${talk.location}` : ""}
+          </p>
+          <p>{talk.summary}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,15 @@
+---
+import type { View } from "../../content/site";
+
+interface Props {
+  view: View;
+}
+
+const { view } = Astro.props;
+---
+
+<section class="hero">
+  {view.kicker && <p class="kicker">{view.kicker}</p>}
+  <h1>{view.headline ?? view.title}</h1>
+  {view.intro && <p class="lede">{view.intro}</p>}
+</section>

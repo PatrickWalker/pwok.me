@@ -1,0 +1,47 @@
+---
+import { getProjects, type View } from "../../content/site";
+
+interface Props {
+  view: View;
+}
+
+const { view } = Astro.props;
+const items = getProjects(view.projectIds);
+const heading = view.path === "/pillars" ? "What I am building" : "Projects";
+---
+
+<section class="section" id="projects">
+  <h2>{heading}</h2>
+  <div class="stack">
+    {
+      items.map((project) => (
+        <article class="card">
+          {project.status && <p class="badge">{project.status}</p>}
+          <h3>{project.name}</h3>
+          <p>{project.summary}</p>
+          {project.href && (
+            <p>
+              <a href={project.href}>{project.hrefLabel ?? project.href}</a>
+            </p>
+          )}
+          {project.children && (
+            <ul class="nested">
+              {project.children.map((child) => (
+                <li>
+                  {child.status && <p class="badge">{child.status}</p>}
+                  <h3>{child.name}</h3>
+                  <p>{child.summary}</p>
+                  {child.href && (
+                    <p>
+                      <a href={child.href}>{child.hrefLabel ?? child.href}</a>
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+      ))
+    }
+  </div>
+</section>

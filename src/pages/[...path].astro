@@ -1,0 +1,24 @@
+---
+import ViewPage from "../components/ViewPage.astro";
+import { views, type View } from "../content/site";
+import Base from "../layouts/Base.astro";
+
+export function getStaticPaths() {
+  return views
+    .filter((view) => view.path !== "/")
+    .map((view) => ({
+      params: { path: view.path.replace(/^\//, "") },
+      props: { view },
+    }));
+}
+
+interface Props {
+  view: View;
+}
+
+const { view } = Astro.props;
+---
+
+<Base view={view}>
+  <ViewPage view={view} />
+</Base>

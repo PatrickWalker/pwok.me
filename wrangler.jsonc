@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "pwok-me",
+  // Set to the date this Worker was first configured. Review before advancing.
+  "compatibility_date": "2026-12-27",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+  // Custom domain: pwok.me already lives on Patrick's Cloudflare account.
+  // Uncomment these routes only after you are logged into that account, and
+  // only when you are ready to attach the domain to this Worker.
+  //
+  // "routes": [
+  //   { "pattern": "pwok.me", "custom_domain": true },
+  //   { "pattern": "www.pwok.me", "custom_domain": true }
+  // ]
+}

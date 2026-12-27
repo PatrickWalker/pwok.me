@@ -1,0 +1,83 @@
+---
+import { getTalk, type View } from "../../content/site";
+
+interface Props {
+  view: View;
+}
+
+const { view } = Astro.props;
+const talk = view.talkId ? getTalk(view.talkId) : undefined;
+---
+
+{
+  talk && (
+    <section class="section wide" id="talk">
+      <article class="card">
+        <p class="badge">{talk.status === "upcoming" ? "Upcoming" : "Published"}</p>
+        <h2>
+          {talk.status === "upcoming" ? "The talk" : "The session"}
+        </h2>
+        <p>
+          <strong>
+            {talk.title}
+            {talk.titleIsPlaceholder ? " (working title)" : ""}
+          </strong>
+        </p>
+        <p class="meta">
+          {talk.event}
+          {talk.dateLabel ? ` · ${talk.dateLabel}` : ""}
+          {talk.duration ? ` · ${talk.duration}` : ""}
+          {talk.location ? ` · ${talk.location}` : ""}
+          {talk.speakers ? ` · ${talk.speakers.join(" and ")}` : ""}
+        </p>
+        <p>{talk.summary}</p>
+        {talk.abstract && <p>{talk.abstract}</p>}
+        {talk.poster && !talk.embedUrl && (
+          <figure class="video">
+            <img
+              src={talk.poster}
+              alt={talk.posterAlt ?? ""}
+              width="1280"
+              height="720"
+            />
+          </figure>
+        )}
+        {talk.embedUrl && (
+          <div class="video">
+            <iframe
+              src={talk.embedUrl}
+              title={`${talk.title} recording`}
+              loading="lazy"
+              allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+              allowfullscreen
+            ></iframe>
+          </div>
+        )}
+        {talk.notes && (
+          <ul class="notes">
+            {talk.notes.map((note) => (
+              <li>{note}</li>
+            ))}
+          </ul>
+        )}
+        <div class="actions">
+          {talk.videoUrl && (
+            <a class="button" href={talk.videoUrl}>
+              Watch on Cloudflare TV
+            </a>
+          )}
+          {talk.sessionUrl && (
+            <a class="button secondary" href={talk.sessionUrl}>
+              Session and transcript
+            </a>
+          )}
+          {talk.status === "upcoming" && (
+            <a class="button" href="https://github.com/PatrickWalker/quiz-me">
+              Try quiz-me
+            </a>
+          )}
+        </div>
+      </article>
+    </section>
+  )
+}

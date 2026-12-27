@@ -1,0 +1,9 @@
+---
+import ViewPage from "../components/ViewPage.astro";
+import { hubView } from "../content/site";
+import Base from "../layouts/Base.astro";
+---
+
+<Base view={hubView} notFound={true}>
+  <ViewPage view={hubView} />
+</Base>

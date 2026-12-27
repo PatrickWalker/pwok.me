@@ -1,0 +1,93 @@
+---
+import { person, pageTitle, type View } from "../content/site";
+import "../styles/global.css";
+
+interface Props {
+  view: View;
+  notFound?: boolean;
+}
+
+const { view, notFound = false } = Astro.props;
+const title = notFound ? `Page not found · ${person.name}` : pageTitle(view);
+const description = notFound
+  ? "That page is not on pwok.me. Here is Patrick Walker's home page instead."
+  : view.description;
+const canonical = new URL(view.path === "/" ? "/" : view.path, person.siteUrl).href;
+const ogImage = new URL(view.ogImage ?? "/og/hub.jpg", person.siteUrl).href;
+const currentPath = view.path;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#f3eee6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={person.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: person.name,
+      url: person.siteUrl,
+      jobTitle: person.role,
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: "Northern Ireland",
+        addressCountry: "GB",
+      },
+      sameAs: [person.linkedin, person.github],
+    })} />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">{person.siteName}</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/" aria-current={currentPath === "/" && !notFound ? "page" : undefined}>Home</a>
+          <a href="/talks" aria-current={currentPath.startsWith("/talks") ? "page" : undefined}>Talks</a>
+          <a href="/pillars" aria-current={currentPath === "/pillars" ? "page" : undefined}>Clubs</a>
+          <a href={person.linkedin}>LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+    <main id="content" class="wrap">
+      {notFound && (
+        <p class="notice" role="status">
+          That page is not here. This is the home page instead, so you can still find talks, projects, and a way to get in touch.
+        </p>
+      )}
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>{person.location}</p>
+        <p>
+          <a href={person.linkedin}>LinkedIn</a>
+          {" · "}
+          <a href={person.github}>GitHub</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

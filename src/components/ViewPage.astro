@@ -1,0 +1,40 @@
+---
+import About from "./blocks/About.astro";
+import Connect from "./blocks/Connect.astro";
+import Hero from "./blocks/Hero.astro";
+import Links from "./blocks/Links.astro";
+import Projects from "./blocks/Projects.astro";
+import Resources from "./blocks/Resources.astro";
+import Talk from "./blocks/Talk.astro";
+import Talks from "./blocks/Talks.astro";
+import type { View } from "../content/site";
+
+interface Props {
+  view: View;
+}
+
+const { view } = Astro.props;
+---
+
+{
+  view.blocks.map((block) => {
+    switch (block) {
+      case "hero":
+        return <Hero view={view} />;
+      case "about":
+        return <About />;
+      case "talks":
+        return <Talks />;
+      case "projects":
+        return <Projects view={view} />;
+      case "links":
+        return <Links />;
+      case "talk":
+        return <Talk view={view} />;
+      case "resources":
+        return <Resources view={view} />;
+      case "connect":
+        return <Connect />;
+    }
+  })
+}
