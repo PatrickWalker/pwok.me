@@ -47,19 +47,33 @@ npm run deploy
 
 Wrangler will print a `workers.dev` URL. Open `/`, `/beltech27`, `/pillars`, `/talks`, and `/talks/cloudflare-connect-2026`.
 
-### Attach pwok.me
+## Connect Cloudflare Workers Builds
+
+Pushes to `main` can build and deploy automatically.
+
+1. In the Cloudflare dashboard, open **Workers & Pages**.
+2. Create a Worker from GitHub, or open the existing `pwok-me` Worker and go to **Settings** → **Builds** → **Connect**.
+3. Authorise the Cloudflare GitHub app if asked, then select `PatrickWalker/pwok.me`.
+4. Set the Worker name to `pwok-me`. It must match `"name"` in `wrangler.jsonc`.
+5. Set **Production branch** to `main`.
+6. Set **Build command** to `npm run build`.
+7. Keep **Deploy command** as `npx wrangler deploy`.
+8. Save, then push to `main` or retry the first build.
+
+Workers Builds installs dependencies, runs the build command, then deploys `./dist`. No API token belongs in this repository. Cloudflare creates the build token in the dashboard.
+
+## Enable the pwok.me custom domain
 
 `pwok.me` already lives on your Cloudflare account. The custom domain routes are left commented in `wrangler.jsonc` so a first deploy cannot take over the live domain by accident.
 
-When you are ready:
+After the Worker is serving on its `workers.dev` URL:
 
-1. Open `wrangler.jsonc`.
-2. Uncomment the `routes` block for `pwok.me` and, if you use it, `www.pwok.me`.
-3. Run `npx wrangler deploy` again.
+1. In **Workers & Pages**, open `pwok-me`.
+2. Go to **Settings** → **Domains & Routes** → **Add** → **Custom Domain**.
+3. Add `pwok.me`. Add `www.pwok.me` too if you want that hostname.
+4. Wait for Cloudflare to create the DNS record and certificate.
 
-You can also add the custom domain in the dashboard: Workers & Pages → `pwok-me` → Settings → Domains & Routes.
-
-If the hostname already has a DNS record, review that record before attaching the Worker. Custom Domains need the zone to be on the same Cloudflare account.
+You can also uncomment the `routes` block in `wrangler.jsonc` and deploy again. Custom Domains need the `pwok.me` zone on the same Cloudflare account. If the hostname already has a DNS record, review that record before attaching the Worker. A Worker on `pwok.me` does not automatically serve `www.pwok.me`.
 
 ## Add a view
 
