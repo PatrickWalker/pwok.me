@@ -1,15 +1,42 @@
 ---
-import type { View } from "../../content/site";
+import { Picture } from "astro:assets";
+import portraitImage from "../../assets/patrick-walker.jpg";
+import { portrait, type View } from "../../content/site";
 
 interface Props {
   view: View;
 }
 
 const { view } = Astro.props;
+const showPortrait = view.path === "/";
 ---
 
-<section class="hero">
-  {view.kicker && <p class="kicker">{view.kicker}</p>}
-  <h1>{view.headline ?? view.title}</h1>
-  {view.intro && <p class="lede">{view.intro}</p>}
+<section class:list={["hero", showPortrait && "hero-home"]}>
+  <div class="hero-copy">
+    {view.kicker && <p class="kicker">{view.kicker}</p>}
+    <h1>{view.headline ?? view.title}</h1>
+    {view.intro && <p class="lede">{view.intro}</p>}
+  </div>
+  {
+    showPortrait && (
+      <figure
+        class="portrait"
+        data-photo-slot="src/assets/patrick-walker.jpg"
+      >
+        <Picture
+          src={portraitImage}
+          alt={portrait.alt}
+          widths={[240, 320, 480, 640, 800]}
+          sizes="(min-width: 880px) 16.5rem, 12.5rem"
+          formats={["avif", "webp"]}
+          fallbackFormat="jpg"
+          width={528}
+          height={660}
+          fit="cover"
+          position="center"
+          priority
+        />
+      </figure>
+    )
+  }
 </section>

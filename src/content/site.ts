@@ -85,7 +85,7 @@ export type View = {
 export const person = {
   name: "Patrick Walker",
   handle: "pwok",
-  location: "Near Lisburn and Belfast, Northern Ireland",
+  location: "Near Belfast, Northern Ireland",
   role: "Tech lead and architect, Customer Security at eBay",
   siteName: "pwok.me",
   siteUrl: "https://pwok.me",
@@ -94,8 +94,17 @@ export const person = {
   email: "hello@pwok.me",
 } as const;
 
+/** Replace src/assets/patrick-walker.jpg to swap the hero photo. */
+export const portrait = {
+  alt: "Patrick Walker",
+} as const;
+
+export const speaking = {
+  invitation:
+    "Available for talks on agentic AI, security engineering and building engineering teams.",
+} as const;
+
 export const about = {
-  lead: "I am an engineering leader in agentic AI and customer security. I still like the work of building systems, and of helping other people do the same.",
   paragraphs: [
     "At eBay I am a tech lead and architect in Customer Security, the team focused on protecting customers from cybercrime and fraud. I have been with the team for about four years, first as a staff engineer and, since 2024, as architect. The recent work has been moving our data collection and processing onto the Cloudflare Developer Platform, and making those workflows more AI-native.",
     "I have been in software for about twenty years, across testing, support, development, release engineering, and leading teams. I have helped build engineering sites from the first hire, in Belfast and Dublin.",
@@ -218,6 +227,15 @@ export const projects: Project[] = [
       "I am entering the SoccerNet Game State Reconstruction challenge to learn sports computer vision, aimed at set-piece analysis from grassroots Veo footage.",
     status: "Learning in public",
   },
+  {
+    id: "emerald-ire",
+    name: "Emerald Ire",
+    summary:
+      "A small Irish hot sauce business I co-run with a good friend. We make Signature Sauce, Big Smoke, Spice Hag the Spice Bag, and a BBQ sauce with Bullhouse Brew Co.",
+    href: "https://emeraldire.com",
+    hrefLabel: "emeraldire.com",
+    status: "Side hustle",
+  },
 ];
 
 export const links: LinkItem[] = [
@@ -254,11 +272,10 @@ export const views: View[] = [
     title: "Patrick Walker",
     description:
       "Patrick Walker is an engineering leader in agentic AI and customer security at eBay. He speaks, builds, and coaches grassroots football near Belfast.",
-    kicker: "pwok.me",
     headline: "Patrick Walker",
     intro:
       "Engineering leader in agentic AI and customer security at eBay. I speak, I build, and I coach grassroots football near Belfast.",
-    blocks: ["hero", "about", "talks", "projects", "connect", "links"],
+    blocks: ["hero", "talks", "projects", "about", "connect"],
     ogImage: "/og/hub.jpg",
   },
   {
@@ -270,7 +287,7 @@ export const views: View[] = [
     headline: "Thanks for saying hello",
     intro:
       "If we met through BelTech or the wider Belfast tech scene, this is a short way to find me, the work I do, and how to get in touch.",
-    blocks: ["hero", "about", "talks", "connect", "links"],
+    blocks: ["hero", "talks", "about", "connect"],
     ogImage: "/og/beltech27.jpg",
   },
   {
@@ -282,19 +299,18 @@ export const views: View[] = [
     headline: "Tools for grassroots clubs",
     intro:
       "I coach youth football, and I am building a few modest tools for clubs and the people who run them. Session Pep is the one you can try today.",
-    blocks: ["hero", "projects", "about", "connect", "links"],
+    blocks: ["hero", "projects", "about", "connect"],
     projectIds: ["clubpillars"],
     ogImage: "/og/pillars.jpg",
   },
   {
     path: "/talks",
-    title: "Talks",
+    title: "Speaking",
     description:
       "Talks by Patrick Walker, including Modern customer security engineering at Cloudflare Connect 2026.",
-    kicker: "Speaking",
-    headline: "Talks",
+    headline: "Speaking",
     intro: "The talk I have given most recently.",
-    blocks: ["hero", "talks", "connect", "links"],
+    blocks: ["hero", "talks", "connect"],
     ogImage: "/og/talks.jpg",
   },
   {
@@ -306,7 +322,7 @@ export const views: View[] = [
     headline: "Modern customer security engineering",
     intro:
       "A 20-minute session with Cristian Cortez on how we rebuilt a security-focused production data platform, and what we learned running it.",
-    blocks: ["hero", "talk", "connect", "links"],
+    blocks: ["hero", "talk", "connect"],
     talkId: "cloudflare-connect-2026",
     ogImage: "/og/cloudflare-connect-2026.jpg",
   },

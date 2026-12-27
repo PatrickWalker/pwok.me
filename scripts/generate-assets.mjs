@@ -69,9 +69,33 @@ function cardSvg({ kicker, title, line }) {
 
 await mkdir(ogDir, { recursive: true });
 
+async function roundedPortrait(size) {
+  const portraitPath = path.join(root, "src", "assets", "patrick-walker.jpg");
+  const radius = 36;
+  const mask = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${Math.round(size * 1.25)}">
+      <rect width="100%" height="100%" rx="${radius}" ry="${radius}" fill="#fff"/>
+    </svg>`,
+  );
+  return sharp(portraitPath)
+    .resize(size, Math.round(size * 1.25), { fit: "cover", position: "centre" })
+    .composite([{ input: mask, blend: "dest-in" }])
+    .png()
+    .toBuffer();
+}
+
 for (const card of cards) {
   const svg = Buffer.from(cardSvg(card));
-  await sharp(svg).jpeg({ quality: 82 }).toFile(path.join(ogDir, card.file));
+  const output = path.join(ogDir, card.file);
+  if (card.file === "hub.jpg") {
+    const portrait = await roundedPortrait(360);
+    await sharp(svg)
+      .composite([{ input: portrait, left: 780, top: 90 }])
+      .jpeg({ quality: 82 })
+      .toFile(output);
+  } else {
+    await sharp(svg).jpeg({ quality: 82 }).toFile(output);
+  }
 }
 
 const faviconSvg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">

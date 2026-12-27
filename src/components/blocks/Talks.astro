@@ -1,23 +1,54 @@
 ---
-import { talks } from "../../content/site";
+import { person, speaking, talks, type View } from "../../content/site";
+
+interface Props {
+  view: View;
+}
+
+const { view } = Astro.props;
+const headingId = "speaking-heading";
 ---
 
-<section class="section" id="talks">
-  <h2>Talks</h2>
+<section
+  class="section"
+  id="talks"
+  aria-labelledby={view.path === "/talks" ? undefined : headingId}
+  aria-label={view.path === "/talks" ? "Speaking" : undefined}
+>
+  {view.path !== "/talks" && <h2 id={headingId}>Speaking</h2>}
+  <p class="invite">
+    {speaking.invitation}
+    {" "}
+    Email
+    {" "}
+    <a href={`mailto:${person.email}`}>{person.email}</a>.
+  </p>
   <div class="stack">
     {
       talks.map((talk) => (
-        <article class="card">
-          <h3>
-            {talk.pagePath ? <a href={talk.pagePath}>{talk.title}</a> : talk.title}
-          </h3>
-          <p class="meta">
-            {talk.event}
-            {talk.dateLabel ? ` · ${talk.dateLabel}` : ""}
-            {talk.duration ? ` · ${talk.duration}` : ""}
-            {talk.location ? ` · ${talk.location}` : ""}
-          </p>
-          <p>{talk.summary}</p>
+        <article class="card talk-card">
+          {talk.poster && talk.pagePath && (
+            <a class="talk-poster" href={talk.pagePath} aria-label={talk.title}>
+              <img
+                src={talk.poster}
+                alt=""
+                width="1280"
+                height="720"
+              />
+            </a>
+          )}
+          <div class="talk-card-body">
+            <h3>
+              {talk.pagePath ? <a href={talk.pagePath}>{talk.title}</a> : talk.title}
+            </h3>
+            <p class="meta">
+              {talk.event}
+              {talk.dateLabel ? ` · ${talk.dateLabel}` : ""}
+              {talk.duration ? ` · ${talk.duration}` : ""}
+              {talk.location ? ` · ${talk.location}` : ""}
+            </p>
+            <p>{talk.summary}</p>
+          </div>
         </article>
       ))
     }
